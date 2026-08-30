@@ -1,5 +1,5 @@
 ---
-title: genre
+title: Genre
 layout: cloud
 permalink: /genre.html
 cloud-fields: genre
