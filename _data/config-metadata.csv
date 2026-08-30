@@ -1,13 +1,31 @@
 field,display_name,browse_link,external_link
-title,Title,
-creator,Creator,
-date,Date Created,
-description,Description,
-subject,Subjects,true
-location,Location
-latitude,Latitude
-longitude,Longitude
-source,Source
-identifier,Source Identifier,,
-rights,Rights,
-rightsstatement,Rights Statement,,true
+identifier,Accession Number,,
+title,Title,,
+alternative,Alternative / Additional Titles,,
+pub_place,Place of Production / Release,,
+publisher,Production Company / Broadcaster,,
+date,Date of Production,,
+language,Language,,
+description,Summary / Description,,
+run_time,Running Time,,
+contents,Contents,,
+medium,Original Format,,
+other_medium,Other Formats,,
+broadcast_standard,Broadcast Standard,,
+color,Color,,
+sound,Audio,,
+sequence,Tape Sequence,,
+notes,Notes,,
+cast,Cast,,
+participants,Participants / Performers,,
+crew,Crew,,
+subject,Subjects,true,
+location,Location Depicted,true,
+form,Form,true,
+genre,Genre,true,
+source,Related Collections,true,
+relation,Related Items,true,
+creator,Main Creator,true,
+contributor,Contributors (Index),true,
+rights,Rights and Usage,,
+rights_statement,Rights Statement,,true
