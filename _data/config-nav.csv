@@ -1,9 +1,11 @@
 display_name,stub,dropdown_parent
 Home,/
 Browse,/browse.html
-Subjects,/subjects.html
-Locations,/locations.html
-Map,/map.html
+Explore,,
+📚Topics,/subjects.html,Explore
+🎭Genres,/genre.html,Explore
+🎞️Forms,/form.html,Explore
+👤Personalities,/personalities.html,Explore
+📍Locations,/locations.html,Explore
 Timeline,/timeline.html
-Data,/data.html
 About,/about.html
