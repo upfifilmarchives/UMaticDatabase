@@ -2,7 +2,7 @@
 title: Personalities
 layout: cloud
 permalink: /personalities.html
-cloud-fields: contributors
+cloud-fields: contributor
 cloud-min: 
 cloud-stopwords:
 ---
