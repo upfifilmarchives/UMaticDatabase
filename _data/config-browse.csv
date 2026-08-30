@@ -3,7 +3,7 @@ date,Date,,,Date
 language,,,,Language
 creator,Creator,,,Creator
 subject,,true,,
-location,,true,true,
+location,,,true,
 form,Form,,true,
 genre,Genre,,true,
 source,Related Collections,,true,
