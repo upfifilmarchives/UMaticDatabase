@@ -1,5 +1,11 @@
 field,display_name,btn,hidden,sort_name
 date,Date,,,Date
-creator,Creator,,,
-subject,,true
-location,,true
+language,,,,Language
+creator,Creator,,,Creator
+subject,,true,,
+location,,true,true,
+form,Form,,true,
+genre,Genre,,true,
+source,Related Collections,,true,
+relation,Related Items,,true,
+contributor,Contributors (Index),,true,
