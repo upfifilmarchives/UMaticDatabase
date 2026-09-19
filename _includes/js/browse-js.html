@@ -231,16 +231,15 @@ sortOptions.forEach((button) => {
     button.classList.add("active");
     sortFilter.innerHTML = display_name;
     // send to sort and filter
-      sorting(items, field);
-      filterItems(items, query);
-    // if (field != 'random') 
-      // {
-       // sorting(items, field);
-        // filterItems(items, query);
-    // }
-  //  else {
-    //    shuffle(items);
-    //    filterItems(items, query);
+      
+     if (field != 'random') 
+       {
+     sorting(items, field);
+         filterItems(items, query);
+     }
+    else {
+        shuffle(items);
+        filterItems(items, query);
       
     }
   });
