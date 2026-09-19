@@ -203,6 +203,15 @@ sortOptions.forEach((button) => {
     filterItems(items, query);
   });
 }); 
+
+    /* enforce opening item cards in a new tab */
+document.querySelector("#browseItems").addEventListener("click", function(e) {
+  var anchor = e.target.closest("a");
+  if (anchor && anchor.getAttribute("href") && anchor.getAttribute("href").includes("item.html")) {
+    e.preventDefault();
+    window.open(anchor.href, "_blank", "noopener,noreferrer");
+  }
+});
 </script>
 
 
