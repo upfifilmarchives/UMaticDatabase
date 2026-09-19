@@ -2,7 +2,7 @@ field,display_name,btn,hidden,sort_name
 creator,Creator,,,Creator
 date,Date,,,Date
 language,,,true,Language
-subject,,true,,
+subject,,,true,
 location,,,true,
 form,Form,,true,
 genre,Genre,,true,
