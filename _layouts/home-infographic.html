@@ -47,77 +47,114 @@ layout: page
     {% include index/featured-terms.html field="location" title="Locations" btn-color="primary" %}
     {% endcomment %}
 
- <div class="card mb-3 shadow-sm">
-      <div class="card-body">
-        <h5 class="card-title mb-1">Explore Collections</h5>
-        <p class="text-muted small mb-3">XXXX</p>
-        
-        <!-- The Three #Keyword Pill Buttons -->
-        <ul class="nav nav-pills gap-2 mb-3" id="umaticTabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="btn btn-outline-primary btn-sm rounded-pill active" id="core-tab" data-bs-toggle="pill" data-bs-target="#core-carousel" type="button" role="tab" aria-controls="core-carousel" aria-selected="true">
-              #Core
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="btn btn-outline-primary btn-sm rounded-pill" id="miff-tab" data-bs-toggle="pill" data-bs-target="#miff-carousel" type="button" role="tab" aria-controls="miff-carousel" aria-selected="false">
-              #MIFF
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="btn btn-outline-primary btn-sm rounded-pill" id="general-tab" data-bs-toggle="pill" data-bs-target="#general-carousel" type="button" role="tab" aria-controls="general-carousel" aria-selected="false">
-              #General
-            </button>
-          </li>
-        </ul>
+{% comment %} Extract items by collection from your metadata CSV {% endcomment %}
+{%- assign all_items = site.data[site.metadata] | where_exp: 'item', 'item.objectid' -%}
 
-        <!-- The Corresponding Carousel Content for Each Keyword -->
-        <div class="tab-content" id="umaticTabsContent">
-          
-          <!-- Tab 1: U-matic Core Collection -->
-          <div class="tab-pane fade show active" id="core-carousel" role="tabpanel" aria-labelledby="core-tab">
-            <h6 class="fw-bold mb-1">U-matic Core Collection</h6>
-            <p class="small text-muted mb-2">XXXX</p>
-            <div class="border rounded overflow-hidden mb-2">
-              {% include index/carousel.html id="carousel-core" title="" height="220" filter="subject" value="U-matic Core Collection" %}
-            </div>
-            <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="btn btn-sm btn-link p-0 text-decoration-none">
-              Browse all #U-matic Core Collection items &rarr;
-            </a>
+{%- assign core_items = all_items | where_exp: 'item', 'item.subject contains "U-matic Core Collection"' | sample: 1 -%}
+{%- assign miff_items = all_items | where_exp: 'item', 'item.subject contains "U-matic MIFF Collection"' | sample: 1 -%}
+{%- assign general_items = all_items | where_exp: 'item', 'item.subject contains "U-matic General Collection"' | sample: 1 -%}
+
+{%- assign core_featured = core_items[0] -%}
+{%- assign miff_featured = miff_items[0] -%}
+{%- assign gen_featured = general_items[0] -%}
+
+<div class="card mb-3 shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-1">Explore Collections</h5>
+    <p class="text-muted small mb-3">XXXX</p>
+
+    <!-- 1. U-matic Core Collection -->
+    <div class="mb-4">
+      <h6 class="fw-bold mb-1">
+        <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="text-decoration-none">
+          U-matic Core Collection
+        </a>
+      </h6>
+      <p class="small text-muted mb-2">XXXX</p>
+      
+      {% if core_featured %}
+      <div class="card bg-dark text-white border rounded overflow-hidden mb-2 text-center" style="height: 180px;">
+        <a href="{{ '/item.html' | relative_url | append: '?id=' | append: core_featured.objectid }}" class="text-decoration-none h-100 d-flex flex-column justify-content-center align-items-center position-relative">
+          {% if core_featured.youtubeid %}
+            <img src="https://img.youtube.com/vi/{{ core_featured.youtubeid }}/hqdefault.jpg" alt="{{ core_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% elsif core_featured.image_thumb %}
+            <img src="{{ core_featured.image_thumb | relative_url }}" alt="{{ core_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% elsif core_featured.filename contains '/' %}
+            <img src="{{ core_featured.filename | relative_url }}" alt="{{ core_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% else %}
+            <img src="{{ '/objects/' | relative_url | append: core_featured.filename }}" alt="{{ core_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% endif %}
+          <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-75 p-1">
+            <span class="small text-white text-truncate d-block">{{ core_featured.title }}</span>
           </div>
-
-          <!-- Tab 2: U-matic MIFF Collection -->
-          <div class="tab-pane fade" id="miff-carousel" role="tabpanel" aria-labelledby="miff-tab">
-            <h6 class="fw-bold mb-1">U-matic MIFF Collection</h6>
-            <p class="small text-muted mb-2">XXXX</p>
-            <div class="border rounded overflow-hidden mb-2">
-              {% include index/carousel.html id="carousel-miff" title="" height="220" filter="subject" value="U-matic MIFF Collection" %}
-            </div>
-            <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="btn btn-sm btn-link p-0 text-decoration-none">
-              Browse all #U-matic MIFF Collection items &rarr;
-            </a>
-          </div>
-
-          <!-- Tab 3: U-matic General Collection -->
-          <div class="tab-pane fade" id="general-carousel" role="tabpanel" aria-labelledby="general-tab">
-            <h6 class="fw-bold mb-1">U-matic General Collection</h6>
-            <p class="small text-muted mb-2">XXXX</p>
-            <div class="border rounded overflow-hidden mb-2">
-              {% include index/carousel.html id="carousel-general" title="" height="220" filter="subject" value="U-matic General Collection" %}
-            </div>
-            <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="btn btn-sm btn-link p-0 text-decoration-none">
-              Browse all #U-matic General Collection items &rarr;
-            </a>
-          </div>
-
-        </div>
+        </a>
       </div>
+      {% endif %}
     </div>
 
-  </div>   
+    <hr class="my-3">
 
- 
+    <!-- 2. U-matic MIFF Collection -->
+    <div class="mb-4">
+      <h6 class="fw-bold mb-1">
+        <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="text-decoration-none">
+          U-matic MIFF Collection
+        </a>
+      </h6>
+      <p class="small text-muted mb-2">XXXX</p>
+      
+      {% if miff_featured %}
+      <div class="card bg-dark text-white border rounded overflow-hidden mb-2 text-center" style="height: 180px;">
+        <a href="{{ '/item.html' | relative_url | append: '?id=' | append: miff_featured.objectid }}" class="text-decoration-none h-100 d-flex flex-column justify-content-center align-items-center position-relative">
+          {% if miff_featured.youtubeid %}
+            <img src="https://img.youtube.com/vi/{{ miff_featured.youtubeid }}/hqdefault.jpg" alt="{{ miff_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% elsif miff_featured.image_thumb %}
+            <img src="{{ miff_featured.image_thumb | relative_url }}" alt="{{ miff_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% elsif miff_featured.filename contains '/' %}
+            <img src="{{ miff_featured.filename | relative_url }}" alt="{{ miff_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% else %}
+            <img src="{{ '/objects/' | relative_url | append: miff_featured.filename }}" alt="{{ miff_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% endif %}
+          <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-75 p-1">
+            <span class="small text-white text-truncate d-block">{{ miff_featured.title }}</span>
+          </div>
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+    <hr class="my-3">
+
+    <!-- 3. U-matic General Collection -->
+    <div class="mb-2">
+      <h6 class="fw-bold mb-1">
+        <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="text-decoration-none">
+          U-matic General Collection
+        </a>
+      </h6>
+      <p class="small text-muted mb-2">XXXX</p>
+      
+      {% if gen_featured %}
+      <div class="card bg-dark text-white border rounded overflow-hidden mb-2 text-center" style="height: 180px;">
+        <a href="{{ '/item.html' | relative_url | append: '?id=' | append: gen_featured.objectid }}" class="text-decoration-none h-100 d-flex flex-column justify-content-center align-items-center position-relative">
+          {% if gen_featured.youtubeid %}
+            <img src="https://img.youtube.com/vi/{{ gen_featured.youtubeid }}/hqdefault.jpg" alt="{{ gen_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% elsif gen_featured.image_thumb %}
+            <img src="{{ gen_featured.image_thumb | relative_url }}" alt="{{ gen_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% elsif gen_featured.filename contains '/' %}
+            <img src="{{ gen_featured.filename | relative_url }}" alt="{{ gen_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% else %}
+            <img src="{{ '/objects/' | relative_url | append: gen_featured.filename }}" alt="{{ gen_featured.title | escape }}" class="img-fluid w-100 h-100" style="object-fit: cover;">
+          {% endif %}
+          <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-75 p-1">
+            <span class="small text-white text-truncate d-block">{{ gen_featured.title }}</span>
+          </div>
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
   </div>
- 
+</div> 
   
 </div>
