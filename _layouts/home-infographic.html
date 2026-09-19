@@ -39,11 +39,82 @@ layout: page
   </div>
   <div class="col-md-4">  
 
+    {% comment %}
     {% include index/time.html btn-color="primary" %}
 
     {% include index/featured-terms.html field="subject" title="Top Subjects" btn-color="primary" %}
 
     {% include index/featured-terms.html field="location" title="Locations" btn-color="primary" %}
+    {% endcomment %}
+
+ <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-1">Explore Collections</h5>
+        <p class="text-muted small mb-3">XXXX</p>
+        
+        <!-- The Three #Keyword Pill Buttons -->
+        <ul class="nav nav-pills gap-2 mb-3" id="umaticTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="btn btn-outline-primary btn-sm rounded-pill active" id="core-tab" data-bs-toggle="pill" data-bs-target="#core-carousel" type="button" role="tab" aria-controls="core-carousel" aria-selected="true">
+              #Core
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="btn btn-outline-primary btn-sm rounded-pill" id="miff-tab" data-bs-toggle="pill" data-bs-target="#miff-carousel" type="button" role="tab" aria-controls="miff-carousel" aria-selected="false">
+              #MIFF
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="btn btn-outline-primary btn-sm rounded-pill" id="general-tab" data-bs-toggle="pill" data-bs-target="#general-carousel" type="button" role="tab" aria-controls="general-carousel" aria-selected="false">
+              #General
+            </button>
+          </li>
+        </ul>
+
+        <!-- The Corresponding Carousel Content for Each Keyword -->
+        <div class="tab-content" id="umaticTabsContent">
+          
+          <!-- Tab 1: U-matic Core Collection -->
+          <div class="tab-pane fade show active" id="core-carousel" role="tabpanel" aria-labelledby="core-tab">
+            <h6 class="fw-bold mb-1">U-matic Core Collection</h6>
+            <p class="small text-muted mb-2">XXXX</p>
+            <div class="border rounded overflow-hidden mb-2">
+              {% include index/carousel.html id="carousel-core" title="" height="220" filter="subject" value="U-matic Core Collection" %}
+            </div>
+            <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="btn btn-sm btn-link p-0 text-decoration-none">
+              Browse all #U-matic Core Collection items &rarr;
+            </a>
+          </div>
+
+          <!-- Tab 2: U-matic MIFF Collection -->
+          <div class="tab-pane fade" id="miff-carousel" role="tabpanel" aria-labelledby="miff-tab">
+            <h6 class="fw-bold mb-1">U-matic MIFF Collection</h6>
+            <p class="small text-muted mb-2">XXXX</p>
+            <div class="border rounded overflow-hidden mb-2">
+              {% include index/carousel.html id="carousel-miff" title="" height="220" filter="subject" value="U-matic MIFF Collection" %}
+            </div>
+            <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="btn btn-sm btn-link p-0 text-decoration-none">
+              Browse all #U-matic MIFF Collection items &rarr;
+            </a>
+          </div>
+
+          <!-- Tab 3: U-matic General Collection -->
+          <div class="tab-pane fade" id="general-carousel" role="tabpanel" aria-labelledby="general-tab">
+            <h6 class="fw-bold mb-1">U-matic General Collection</h6>
+            <p class="small text-muted mb-2">XXXX</p>
+            <div class="border rounded overflow-hidden mb-2">
+              {% include index/carousel.html id="carousel-general" title="" height="220" filter="subject" value="U-matic General Collection" %}
+            </div>
+            <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="btn btn-sm btn-link p-0 text-decoration-none">
+              Browse all #U-matic General Collection items &rarr;
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>   
 
  
   </div>
