@@ -1,7 +1,7 @@
 field,display_name,btn,hidden,sort_name
+creator,Creator,,,Creator
 date,Date,,,Date
 language,,,true,Language
-creator,Creator,,,Creator
 subject,,true,,
 location,,,true,
 form,Form,,true,
