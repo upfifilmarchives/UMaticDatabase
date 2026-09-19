@@ -5,6 +5,77 @@ custom-foot: js/item-js.html;js/modal-hash-js.html
 gallery: true
 ---
 
+
+<style>
+  /* Thin Scrollbar & Height Limit for Metadata Column */
+  .metadata-scroll-container {
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    padding-right: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #adb5bd transparent;
+  }
+  .metadata-scroll-container::-webkit-scrollbar {
+    width: 6px;
+  }
+  .metadata-scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .metadata-scroll-container::-webkit-scrollbar-thumb {
+    background-color: #adb5bd;
+    border-radius: 4px;
+  }
+  .metadata-scroll-container::-webkit-scrollbar-thumb:hover {
+    background-color: #6c757d;
+  }
+
+  /* Disable click/pointer interactions for full screen on the media display */
+  #item-content a[data-bs-toggle="modal"],
+  #item-content .spotlight,
+  #item-content a:has(img) {
+    pointer-events: none !important;
+    cursor: default !important;
+  }
+</style>
+
+<div class="container py-3">
+    <ul class="breadcrumb h6">
+        <li class="breadcrumb-item"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></li>
+        <li class="breadcrumb-item"><a class="text-dark" href="{{ '/browse.html' | relative_url }}">Browse</a></li>
+        <li id="bc-title" class="breadcrumb-item active text-dark" aria-current="page"></li>
+    </ul>
+    <div class="my-0 h5 small" id="item-format"></div>
+    <h2 id="item-title" class="mb-3"></h2>
+
+    <div id="loading" class="text-center">
+        <div class="spinner-border text-secondary" role="status"><span class="visually-hidden">Loading...</span></div>
+    </div>
+
+    <div class="row align-items-start">
+
+        <!-- LEFT COLUMN: Static Media / Content (Pinned in place) -->
+        <div class="col-md-6 col-lg-7 mb-4 sticky-top" style="top: 1.5rem; z-index: 10;">
+            <div id="item-content"></div>
+        </div>
+
+        <!-- RIGHT COLUMN: Metadata Description (Scrollable with thin scrollbar) -->
+        <div class="col-md-6 col-lg-5 mb-4">
+            <div id="item-metadata" class="metadata-scroll-container"></div>
+        </div> 
+
+    </div>
+
+    <div id="browse-buttons" class="text-center mt-3">
+        <a class="btn btn-secondary" href="{{ '/browse.html' | relative_url }}">&laquo; Back to Collection Browse</a>
+    </div>
+    <div id="item-nav"></div>
+
+</div>
+
+
+
+
+{% comment %}
 <div class="container py-3">
     <ul class="breadcrumb h6">
         <li class="breadcrumb-item"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></li>
@@ -39,3 +110,4 @@ gallery: true
     <div id="item-nav"></div>
  
 </div>
+{% endcomment %}
