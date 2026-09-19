@@ -18,6 +18,7 @@ custom-foot: js/browse-js.html
         <div class="h2" id="numberOf"></div>
     </div>
     <div class="col-md-2">
+        {% comment %}
         <div class="dropdown">
             <button class="btn btn-secondary mt-1 dropdown-toggle" type="button" id="browseSortButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 Sort by <span id="sortFilter">Random</span>
@@ -31,6 +32,23 @@ custom-foot: js/browse-js.html
                 {% endfor %}
             </div>
         </div>
+        {% endcomment %}
+        
+        <div class="dropdown">
+    <button class="btn btn-secondary mt-1 dropdown-toggle" type="button" id="browseSortButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        Sort by <span id="sortFilter">Year</span>
+    </button>
+    <div class="dropdown-menu browse-sort-menu" aria-labelledby="browseSortButton">
+        <button class="dropdown-item browse-sort-item active" data-filter="date">Year</button>
+        <button class="dropdown-item browse-sort-item" data-filter="title">Title</button>
+        {% assign sort_options = site.data.config-browse | where_exp: 'i','i.sort_name != nil' %}
+        {% for o in sort_options %}
+        {% unless o.field == 'date' or o.field == 'random' or o.field == 'language' %}
+        <button class="dropdown-item browse-sort-item" data-filter="{{ o.field | escape }}">{{ o.sort_name }}</button>
+        {% endunless %}
+        {% endfor %}
+    </div>
+</div>
     </div>
 </div>
 
