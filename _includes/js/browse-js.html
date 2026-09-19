@@ -156,7 +156,7 @@ function shuffle(array) {
 /* init browse page */
 
 /* randomize items once at page load */
-shuffle(items);
+sorting(items, 'date');
 
 /* set some elements */ 
 var loadingIcon = document.querySelector("#loadingIcon");
@@ -231,13 +231,17 @@ sortOptions.forEach((button) => {
     button.classList.add("active");
     sortFilter.innerHTML = display_name;
     // send to sort and filter
-    if (field != 'random') {
-        sorting(items, field);
-        filterItems(items, query);
-    }
-    else {
-        shuffle(items);
-        filterItems(items, query);
+      sorting(items, field);
+      filterItems(items, query);
+    // if (field != 'random') 
+      // {
+       // sorting(items, field);
+        // filterItems(items, query);
+    // }
+  //  else {
+    //    shuffle(items);
+    //    filterItems(items, query);
+      
     }
   });
 }); 
