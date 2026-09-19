@@ -121,7 +121,11 @@ function filterItems(arr,q) {
         }
     }
     // add number 
-    document.querySelector("#numberOf").innerHTML = filteredItems.length + " of " + items.length + " items";
+    /* document.querySelector("#numberOf").innerHTML = filteredItems.length + " of " + items.length + " items"; */
+    if (filteredItems.length === 0) { document.querySelector("#numberOf").innerHTML = "No results available.";
+    } else {  
+        document.querySelector("#numberOf").innerHTML = filteredItems.length + " of " + items.length + " items";
+    }
     
     // add stuff, make cards first in giant var, then add all at once to speed things up
     var cards = "";
