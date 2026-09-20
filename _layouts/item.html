@@ -5,13 +5,30 @@ custom-foot: js/item-js.html;js/modal-hash-js.html
 gallery: true
 ---
 
-
 <style>
-  /* Thin Scrollbar & Height Limit for Metadata Column */
+  /* 1. Stick the entire top block (Breadcrumbs + Title) */
+  .item-sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background-color: #ffffff;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  /* 2. Pin the Media Viewer Column right underneath the sticky header */
+  .media-sticky-container {
+    position: sticky;
+    top: 110px; /* Accounts for the height of the sticky header above */
+    z-index: 1000;
+  }
+
+  /* 3. Make Metadata Scrollable with the Thin Scrollbar */
   .metadata-scroll-container {
     max-height: calc(100vh - 140px);
     overflow-y: auto;
-    padding-right: 12px;
+    padding-right: 14px;
     scrollbar-width: thin;
     scrollbar-color: #adb5bd transparent;
   }
@@ -29,7 +46,7 @@ gallery: true
     background-color: #6c757d;
   }
 
-  /* Disable click/pointer interactions for full screen on the media display */
+  /* Disable image click modal popups */
   #item-content a[data-bs-toggle="modal"],
   #item-content .spotlight,
   #item-content a:has(img) {
@@ -38,41 +55,48 @@ gallery: true
   }
 </style>
 
-<div class="container py-3">
-    <ul class="breadcrumb h6">
-        <li class="breadcrumb-item"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></li>
-        <li class="breadcrumb-item"><a class="text-dark" href="{{ '/browse.html' | relative_url }}">Browse</a></li>
-        <li id="bc-title" class="breadcrumb-item active text-dark" aria-current="page"></li>
+<!-- FULL STICKY TOP BAR: Breadcrumbs + Title (Item Format hidden) -->
+<div class="item-sticky-header">
+  <div class="container">
+    <ul class="breadcrumb h6 mb-2">
+      <li class="breadcrumb-item"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></li>
+      <li class="breadcrumb-item"><a class="text-dark" href="{{ '/browse.html' | relative_url }}">Browse</a></li>
+      <li id="bc-title" class="breadcrumb-item active text-dark" aria-current="page"></li>
     </ul>
-    <div class="my-0 h5 small" id="item-format"></div>
-    <h2 id="item-title" class="mb-3"></h2>
 
-    <div id="loading" class="text-center">
-        <div class="spinner-border text-secondary" role="status"><span class="visually-hidden">Loading...</span></div>
-    </div>
+    <div class="d-none" id="item-format"></div>
+    <h2 id="item-title" class="mb-0 text-primary"></h2>
+  </div>
+</div>
 
-    <div class="row align-items-start">
+<!-- MAIN WORKSPACE -->
+<div class="container py-3">
+  
+  <div id="loading" class="text-center my-3">
+    <div class="spinner-border text-secondary" role="status"><span class="visually-hidden">Loading...</span></div>
+  </div>
 
-        <!-- LEFT COLUMN: Static Media / Content (Pinned in place) -->
-        <div class="col-md-6 col-lg-7 mb-4 sticky-top" style="top: 1rem; z-index: 10; background: #fff;">
-    <div class="my-0 h5 small text-primary fw-bold" id="item-format"></div>
-    <h2 id="item-title" class="mb-3"></h2>
-    
-    <!-- This is where your photo/screenshot/video media box lives -->
-    <div id="item-content"></div>
+  <div class="row align-items-start">
+
+    <!-- LEFT COLUMN: Static Media Box (Photo / Video Viewer) -->
+    <div class="col-md-6 col-lg-7 mb-4">
+      <div class="media-sticky-container">
+        <div id="item-content"></div>
       </div>
-
-        <!-- RIGHT COLUMN: Metadata Description (Scrollable with thin scrollbar) -->
-        <div class="col-md-6 col-lg-5 mb-4">
-            <div id="item-metadata" class="metadata-scroll-container"></div>
-        </div> 
-
     </div>
 
-    <div id="browse-buttons" class="text-center mt-3">
-        <a class="btn btn-secondary" href="{{ '/browse.html' | relative_url }}">&laquo; Back to Collection Browse</a>
-    </div>
-    <div id="item-nav"></div>
+    <!-- RIGHT COLUMN: Scrolling Metadata -->
+    <div class="col-md-6 col-lg-5 mb-4">
+      <div id="item-metadata" class="metadata-scroll-container"></div>
+    </div> 
+
+  </div>
+
+  <!-- Bottom Navigation Buttons -->
+  <div id="browse-buttons" class="text-center mt-3">
+    <a class="btn btn-secondary" href="{{ '/browse.html' | relative_url }}">&laquo; Back to Collection Browse</a>
+  </div>
+  <div id="item-nav"></div>
 
 </div>
 
