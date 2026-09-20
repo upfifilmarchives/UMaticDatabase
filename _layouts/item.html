@@ -12,40 +12,62 @@ gallery: true
     top: 0;
     z-index: 1030;
     background-color: #ffffff;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid #e9ecef;
   }
 
-  /* 2. DESKTOP SPLIT: Pin photo, scroll metadata only */
+  /* 2. DESKTOP VIEWPORT LOCK & FIT */
   @media (min-width: 768px) {
-    /* Prevent the main window from stretching past the viewport */
+    /* Limit the entire workspace height so the footer never covers the image */
     .item-workspace {
-      height: calc(100vh - 160px);
+      height: calc(100vh - 210px);
+      min-height: 420px;
       overflow: hidden;
     }
 
-    /* Left Column: Fixed / Static in place */
+    /* Left Column: Constrain and fit entire media inside available height */
     .media-static-column {
       height: 100%;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      align-items: center;
+      overflow: hidden;
     }
 
     .media-static-column #item-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Force the card and wrapper to never exceed container height */
+    .media-static-column .card,
+    .media-static-column .card-body {
       max-height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.5rem;
+      border: none !important;
+      background: transparent !important;
     }
 
-    .media-static-column #item-content img {
-      max-height: calc(100vh - 220px);
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
+    /* Auto-scale image to guarantee full visibility without cropping */
+    .media-static-column img {
+      max-height: calc(100vh - 250px) !important;
+      width: auto !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+      height: auto !important;
+      display: block;
+      margin: 0 auto;
     }
 
-    /* Right Column: Independent Scrolling Area */
+    /* Right Column: Scrollbar for Metadata */
     .metadata-scroll-column {
       height: 100%;
       overflow-y: auto !important;
@@ -69,7 +91,7 @@ gallery: true
     }
   }
 
-  /* Disable click-to-open modal interaction on the image */
+  /* Disable click popup */
   #item-content a[data-bs-toggle="modal"],
   #item-content .spotlight,
   #item-content a:has(img) {
@@ -78,7 +100,7 @@ gallery: true
   }
 </style>
 
-<!-- TOP STICKY HEADER (Breadcrumbs + Title) -->
+<!-- TOP BAR: Breadcrumbs + Title -->
 <div class="item-sticky-header">
   <div class="container-fluid px-4">
     <ul class="breadcrumb h6 mb-1">
@@ -87,14 +109,13 @@ gallery: true
       <li id="bc-title" class="breadcrumb-item active text-dark" aria-current="page"></li>
     </ul>
 
-    <!-- Hidden Format Tag -->
     <div class="d-none" id="item-format"></div>
     <h2 id="item-title" class="mb-0 text-primary"></h2>
   </div>
 </div>
 
-<!-- WORKSPACE AREA -->
-<div class="container-fluid px-4 pt-3 item-workspace">
+<!-- MAIN WORKSPACE -->
+<div class="container-fluid px-4 pt-2 item-workspace">
   
   <div id="loading" class="text-center my-3">
     <div class="spinner-border text-secondary" role="status"><span class="visually-hidden">Loading...</span></div>
@@ -102,16 +123,15 @@ gallery: true
 
   <div class="row h-100 align-items-start">
 
-    <!-- LEFT COLUMN: 100% Static Media (Photo / Video) -->
-    <div class="col-md-7 col-lg-7 media-static-column mb-3">
+    <!-- LEFT COLUMN: Auto-scaled, non-cropped, locked media -->
+    <div class="col-md-7 col-lg-7 media-static-column mb-2">
       <div id="item-content"></div>
     </div>
 
-    <!-- RIGHT COLUMN: Only This Column Scrolls -->
-    <div class="col-md-5 col-lg-5 metadata-scroll-column mb-3">
+    <!-- RIGHT COLUMN: Only metadata scrolls -->
+    <div class="col-md-5 col-lg-5 metadata-scroll-column mb-2">
       <div id="item-metadata"></div>
       
-      <!-- Back to Browse and Navigation at the bottom of the metadata stream -->
       <div id="browse-buttons" class="text-center my-4">
         <a class="btn btn-secondary" href="{{ '/browse.html' | relative_url }}">&laquo; Back to Collection Browse</a>
       </div>
