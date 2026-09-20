@@ -16,18 +16,11 @@ custom-foot: js/timeline-js.html
 {%- assign raw-dates = items | map: field | compact | uniq -%}
 {%- capture clean-years -%}{% for date in raw-dates %}{% if date contains "-" %}{{ date | strip | split: "-" | first }}{% elsif date contains "/" %}{{ date | strip | split: "/" | last }}{% else %}{{ date | strip }}{% endif %}{% unless forloop.last %};{% endunless %}{%- endfor -%}{%- endcapture -%}
 {%- assign uniqueYears = clean-years | replace: ";;",";" | split: ";" | compact | uniq | sort -%}
-{%- if site.data.theme.year-navigation -%}
-{%- assign navYears = site.data.theme.year-navigation | split: ";" -%}
-{%- elsif site.data.theme.year-nav-increment -%}
-{%- capture navYears -%}
-{%- for i in uniqueYears -%}{%- assign t = i | modulo: site.data.theme.year-nav-increment -%}
-{%- if t == 0 -%}{{ i }}{% unless forloop.last %};{% endunless %}{% endif %}{% endfor %}{%- endcapture -%}
-{%- assign navYears = navYears | split: ";" -%}
-{%- endif -%}
-{%- if navYears -%}
 
+{%- comment -%} Create array of purely numeric years to find the real newest year {%- endcomment -%}
+{%- assign numericYears = uniqueYears | where_exp: "y", "y != 'Undated' and y != 'undated'" -%}
 
-<!-- TIMELINE HEADER ROW: Date Range on Left, Sort Button pushed to Right -->
+<!-- TIMELINE HEADER: Sort Button Aligned Right -->
 <div class="d-flex justify-content-end mb-3">
   <div class="dropdown">
     <button class="btn btn-primary dropdown-toggle" type="button" id="timelineSortButton" data-bs-toggle="dropdown" aria-expanded="false">
@@ -40,22 +33,12 @@ custom-foot: js/timeline-js.html
   </div>
 </div>
 
-{% comment %}
-<div class="dropdown float-end" id="year-nav">
-    <button class="btn btn-primary dropdown-toggle" type="button" id="yearButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        Year
-    </button>
-    <div class="dropdown-menu" aria-labelledby="yearButton">
-        {% for y in navYears %}
-        <a class="dropdown-item" href="#y{{ y }}">{{ y }}</a>{% endfor %}
-    </div>
-</div>
-{% endcomment %}
-{%- endif -%}
-
 {{ content }}
 
-<h3><a href="#y{{ uniqueYears | first }}">{{ uniqueYears | first }}</a> to <a href="#y{{ uniqueYears | last }}">{{ uniqueYears | last }}</a></h3>
+<!-- Range Heading: Displays numeric span (e.g., 1967 to 1990) instead of Undated -->
+<h3>
+  <a href="#y{{ numericYears | first }}">{{ numericYears | first }}</a> to <a href="#y{{ numericYears | last }}">{{ numericYears | last }}</a>
+</h3>
 
 <table id="timeline" class="table table-striped">
     <tbody>
