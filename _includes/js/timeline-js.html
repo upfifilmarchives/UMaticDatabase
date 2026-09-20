@@ -3,6 +3,78 @@
     // init bootstrap tooltips
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
     var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+
+    // highlight active year row
+    function highlightYear() {
+        var hashfilter = "tr#" + decodeURIComponent(location.hash.substr(1));
+        document.querySelectorAll("table#timeline tr").forEach(row => { row.classList.remove('table-info'); });
+        if (document.querySelector(hashfilter)) { document.querySelector(hashfilter).classList.add("table-info"); }
+    }
+    if (window.location.hash) { highlightYear(); }
+    window.addEventListener("hashchange", highlightYear);
+
+    // Reorder Timeline Rows (Ascending / Descending)
+    var tableBody = document.querySelector("table#timeline tbody") || document.querySelector("table#timeline");
+    var btnSortAsc = document.querySelector("#sortAsc");
+    var btnSortDesc = document.querySelector("#sortDesc");
+    var sortButtonText = document.querySelector("#timelineSortButton");
+
+    function sortTimeline(descending) {
+        if (!tableBody) return;
+
+        // Collect all timeline rows
+        var rows = Array.from(tableBody.querySelectorAll("tr"));
+
+        rows.sort(function(a, b) {
+            var idA = a.id || "";
+            var idB = b.id || "";
+
+            // Push undated items to the bottom regardless of order
+            var isUndatedA = idA.toLowerCase().includes("undated") || idA === "";
+            var isUndatedB = idB.toLowerCase().includes("undated") || idB === "";
+            if (isUndatedA && !isUndatedB) return 1;
+            if (!isUndatedA && isUndatedB) return -1;
+
+            return descending
+                ? idB.localeCompare(idA, undefined, { numeric: true })
+                : idA.localeCompare(idB, undefined, { numeric: true });
+        });
+
+        // Re-insert rows in the sorted order
+        rows.forEach(function(row) {
+            tableBody.appendChild(row);
+        });
+    }
+
+    if (btnSortAsc && btnSortDesc) {
+        btnSortAsc.addEventListener("click", function(e) {
+            e.preventDefault();
+            btnSortAsc.classList.add("active");
+            btnSortDesc.classList.remove("active");
+            if (sortButtonText) sortButtonText.textContent = "Ascending";
+            sortTimeline(false);
+        });
+
+        btnSortDesc.addEventListener("click", function(e) {
+            e.preventDefault();
+            btnSortDesc.classList.add("active");
+            btnSortAsc.classList.remove("active");
+            if (sortButtonText) sortButtonText.textContent = "Descending";
+            sortTimeline(true);
+        });
+    }
+
+})();
+</script>
+
+{% comment %}
+<script>
+(function(){
+    // init bootstrap tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl)
     });
 
@@ -19,3 +91,4 @@
 
 })();
 </script>
+{% endcomment %}
