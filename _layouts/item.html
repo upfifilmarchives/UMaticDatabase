@@ -12,64 +12,43 @@ gallery: true
     top: 0;
     z-index: 1030;
     background-color: #ffffff;
-    padding-top: 0.5rem;
+    padding-top: 0.75rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid #e9ecef;
   }
 
-  /* 2. DESKTOP VIEWPORT LOCK & FIT */
+  /* 2. STICKY MEDIA BOX & SCROLLABLE METADATA */
   @media (min-width: 768px) {
-    /* Limit the entire workspace height so the footer never covers the image */
-    .item-workspace {
-      height: calc(100vh - 210px);
-      min-height: 420px;
-      overflow: hidden;
+    /* Pin the media column right underneath the sticky header */
+    .media-sticky-column {
+      position: -webkit-sticky !important;
+      position: sticky !important;
+      top: 90px; /* Sits directly beneath the top header */
+      z-index: 10;
+      align-self: flex-start; /* Required for sticky inside flex rows */
     }
 
-    /* Left Column: Constrain and fit entire media inside available height */
-    .media-static-column {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .media-static-column #item-content {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    /* Force the card and wrapper to never exceed container height */
-    .media-static-column .card,
-    .media-static-column .card-body {
-      max-height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0.5rem;
-      border: none !important;
-      background: transparent !important;
-    }
-
-    /* Auto-scale image to guarantee full visibility without cropping */
-    .media-static-column img {
-      max-height: calc(100vh - 250px) !important;
+    /* Keep the image proportionally scaled and fully visible within the viewport */
+    .media-sticky-column img {
+      max-height: calc(100vh - 150px) !important;
       width: auto !important;
       max-width: 100% !important;
       object-fit: contain !important;
-      height: auto !important;
       display: block;
       margin: 0 auto;
     }
 
-    /* Right Column: Scrollbar for Metadata */
+    /* Clean out default Bootstrap card styles that add excess space */
+    .media-sticky-column .card,
+    .media-sticky-column .card-body {
+      border: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+
+    /* Dedicated scroll container for the right metadata column */
     .metadata-scroll-column {
-      height: 100%;
+      max-height: calc(100vh - 120px);
       overflow-y: auto !important;
       padding-right: 15px;
       scrollbar-width: thin;
@@ -100,7 +79,7 @@ gallery: true
   }
 </style>
 
-<!-- TOP BAR: Breadcrumbs + Title -->
+<!-- TOP BAR: Breadcrumbs + Title (Always Sticky) -->
 <div class="item-sticky-header">
   <div class="container-fluid px-4">
     <ul class="breadcrumb h6 mb-1">
@@ -114,22 +93,22 @@ gallery: true
   </div>
 </div>
 
-<!-- MAIN WORKSPACE -->
-<div class="container-fluid px-4 pt-2 item-workspace">
+<!-- MAIN CONTENT ROW -->
+<div class="container-fluid px-4 pt-3">
   
   <div id="loading" class="text-center my-3">
     <div class="spinner-border text-secondary" role="status"><span class="visually-hidden">Loading...</span></div>
   </div>
 
-  <div class="row h-100 align-items-start">
+  <div class="row align-items-start">
 
-    <!-- LEFT COLUMN: Auto-scaled, non-cropped, locked media -->
-    <div class="col-md-7 col-lg-7 media-static-column mb-2">
+    <!-- LEFT COLUMN: Sticky Media Box (Does not scroll) -->
+    <div class="col-md-7 col-lg-7 media-sticky-column mb-3">
       <div id="item-content"></div>
     </div>
 
-    <!-- RIGHT COLUMN: Only metadata scrolls -->
-    <div class="col-md-5 col-lg-5 metadata-scroll-column mb-2">
+    <!-- RIGHT COLUMN: Scrollable Metadata Column -->
+    <div class="col-md-5 col-lg-5 metadata-scroll-column mb-3">
       <div id="item-metadata"></div>
       
       <div id="browse-buttons" class="text-center my-4">
@@ -141,7 +120,6 @@ gallery: true
   </div>
 
 </div>
-
 
 
 
