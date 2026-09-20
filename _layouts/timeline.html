@@ -25,6 +25,19 @@ custom-foot: js/timeline-js.html
 {%- assign navYears = navYears | split: ";" -%}
 {%- endif -%}
 {%- if navYears -%}
+
+
+<div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="timelineSortButton" data-bs-toggle="dropdown" aria-expanded="false">
+    Sort Order
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="timelineSortButton">
+    <li><a class="dropdown-item active" href="#" id="sortAsc">Ascending (Oldest First)</a></li>
+    <li><a class="dropdown-item" href="#" id="sortDesc">Descending (Newest First)</a></li>
+  </ul>
+</div>
+
+{% comment %}
 <div class="dropdown float-end" id="year-nav">
     <button class="btn btn-primary dropdown-toggle" type="button" id="yearButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
         Year
@@ -34,6 +47,7 @@ custom-foot: js/timeline-js.html
         <a class="dropdown-item" href="#y{{ y }}">{{ y }}</a>{% endfor %}
     </div>
 </div>
+{% endcomment %}
 {%- endif -%}
 
 {{ content }}
