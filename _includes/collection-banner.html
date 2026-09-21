@@ -33,10 +33,15 @@
     </div>
 </div>
 {%- else -%}
+
+{% comment %}
+====================================================================
+OLD BANNER CODE (Logo right-aligned, separate column) - FOR ROLLBACK
+====================================================================
 <div class="container">
     <div class="row align-items-center">
         <div id="title" class="{% if site.organization-logo-banner %}col-md-9{% else %}col-12{% endif %}">
-            <h1 class="mt-2"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>	 
+            <h1 class="mt-2"><a class="text-dark" href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>    
             {% if site.tagline %}<p>{{ site.tagline }}</p>{% endif %}
         </div>
         {% if site.organization-logo-banner %}
@@ -48,4 +53,36 @@
         {% endif %}
     </div>
 </div>
+====================================================================
+END OLD BANNER CODE
+====================================================================
+{% endcomment %}
+
+<!-- NEW BANNER: Logo on the left, sized to match title and tagline height -->
+<div class="container py-2">
+    <div class="d-flex align-items-center">
+        {% if site.organization-logo-banner %}
+        <div class="me-3 flex-shrink-0">
+            <a href="{{ site.organization-link | default: '/' | relative_url }}">
+                <img 
+                    src="{{ site.organization-logo-banner | relative_url }}" 
+                    title="{{ site.organization-name }}" 
+                    alt="{{ site.organization-name | escape }} home"
+                    style="height: 70px; width: auto; object-fit: contain;" 
+                    class="d-block"
+                >
+            </a>
+        </div>
+        {% endif %}
+        <div id="title">
+            <h1 class="h2 mb-0 fw-bold">
+                <a class="text-dark text-decoration-none" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+            </h1>    
+            {% if site.tagline %}
+            <p class="text-muted small mb-0 mt-1">{{ site.tagline }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
 {%- endif -%}
