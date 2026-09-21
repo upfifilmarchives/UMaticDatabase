@@ -46,7 +46,12 @@ layout: page
 
     {% include index/featured-terms.html field="location" title="Locations" btn-color="primary" %}
     {% endcomment %}
-<div class="card mb-3 shadow-sm">
+
+    {% comment %}
+    ====================================================================
+    PREVIOUS CARD CODE (Without #Keyword Pills) - Preserved for rollback
+    ====================================================================
+    <div class="card mb-3 shadow-sm">
       <div class="card-body">
         <h5 class="card-title mb-1">Explore our collections</h5>
         <p class="text-muted small mb-3">This database contains three sub-collections.</p>
@@ -90,8 +95,70 @@ layout: page
 
       </div>
     </div>
+    {% endcomment %}
 
-    <!-- Random Item Script -->
+    <!-- NEW CARD WITH #KEYWORD PILLS -->
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-1">Explore our collections</h5>
+        <p class="text-muted small mb-3">This database contains three sub-collections.</p>
+
+        <!-- 1. U-matic Core Collection -->
+        <div class="mb-4">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <h6 class="fw-bold mb-0">
+              <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="text-decoration-none">
+                U-matic Core Collection
+              </a>
+            </h6>
+            <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="badge rounded-pill bg-light text-primary border text-decoration-none small">
+              #Core
+            </a>
+          </div>
+          <p class="small text-muted mb-2">The collection contains institutional event documentation and workshop outputs.</p>
+          <div id="core-sample-container"></div>
+        </div>
+
+        <hr class="my-3">
+
+        <!-- 2. U-matic MIFF Collection -->
+        <div class="mb-4">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <h6 class="fw-bold mb-0">
+              <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="text-decoration-none">
+                U-matic MIFF Collection
+              </a>
+            </h6>
+            <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="badge rounded-pill bg-light text-primary border text-decoration-none small">
+              #MIFF
+            </a>
+          </div>
+          <p class="small text-muted mb-2">Part of the Malacañang Collection, this contains event documentation of the Manila International Film Festival 1982.</p>
+          <div id="miff-sample-container"></div>
+        </div>
+
+        <hr class="my-3">
+
+        <!-- 3. U-matic General Collection -->
+        <div class="mb-2">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <h6 class="fw-bold mb-0">
+              <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="text-decoration-none">
+                U-matic General Collection
+              </a>
+            </h6>
+            <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="badge rounded-pill bg-light text-primary border text-decoration-none small">
+              #General
+            </a>
+          </div>
+          <p class="small text-muted mb-2">This contains general videos used as teaching materials of the UP Film Center.</p>
+          <div id="general-sample-container"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Random Item Script (Unchanged) -->
     <script>
     (function() {
       var items = [
@@ -143,5 +210,4 @@ layout: page
 
   </div> <!-- closes col-md-4 -->
 
-  
 </div>
