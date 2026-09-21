@@ -7,6 +7,7 @@ credits: true
 # Edit the markdown on in this file to describe your collection
 # Look in _includes/feature for options to easily add features to the page
 ---
+![](https://archive.org/download/upfi-collections-2_202609/UPFI%20Collections-2.jpg)
 
 ##  About the Database
 The UPFI U-Matic Database is an online catalog of digitized records from the U-Matic collection preserved in the University of the Philippines Film Institute Film Archives and Library. This platform provides researchers, educators, and the public with access to detailed metadata and catalog records for rare audiovisual materials documenting institutional memory, Philippine cinema, and media history.
