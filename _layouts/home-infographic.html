@@ -27,180 +27,234 @@ layout: page
 </script>
 <!-- Comment out if di kailangan -->
 
+{% comment %}
+====================================================================
+PREVIOUS TWO-COLUMN LAYOUT (Contents Carousel + Sidebar Card)
+Preserved for rollback
+====================================================================
 <div class="row">
 
   <div class="col-md-8">
 
-    {% comment %}
-    {% include index/description.html %}
-    {% endcomment %}
     {% include index/carousel.html title="" height="300" %}
   
   </div>
   <div class="col-md-4">  
 
-    {% comment %}
-    {% include index/time.html btn-color="primary" %}
+    <!-- PREVIOUS STATIC CARD CODE -->
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-1">Collection highlights</h5>
+        <p class="text-muted small mb-3">This database contains three sub-collections.</p>
 
-    {% include index/featured-terms.html field="subject" title="Top Subjects" btn-color="primary" %}
-
-    {% include index/featured-terms.html field="location" title="Locations" btn-color="primary" %}
-    {% endcomment %}
-
-   {% comment %}
-====================================================================
-PREVIOUS STATIC CARD CODE - Preserved for rollback
-====================================================================
-<div class="card mb-3 shadow-sm">
-  <div class="card-body">
-    <h5 class="card-title mb-1">Explore our collections</h5>
-    <p class="text-muted small mb-3">This database contains three sub-collections.</p>
-
-    <!-- 1. U-matic Core Collection -->
-    <div class="mb-4">
-      <div class="d-flex align-items-center justify-content-between mb-1">
-        <h6 class="fw-bold mb-0">
-          <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="text-decoration-none">
-            U-matic Core Collection
-          </a>
-        </h6>
-        <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="badge rounded-pill bg-light text-primary border text-decoration-none small">
-          #Core
-        </a>
-      </div>
-      <p class="small text-muted mb-2">The collection contains institutional event documentation and workshop outputs.</p>
-      <div id="core-sample-container"></div>
-    </div>
-
-    <hr class="my-3">
-
-    <!-- 2. U-matic MIFF Collection -->
-    <div class="mb-4">
-      <div class="d-flex align-items-center justify-content-between mb-1">
-        <h6 class="fw-bold mb-0">
-          <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="text-decoration-none">
-            U-matic MIFF Collection
-          </a>
-        </h6>
-        <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="badge rounded-pill bg-light text-primary border text-decoration-none small">
-          #MIFF
-        </a>
-      </div>
-      <p class="small text-muted mb-2">Part of the Malacañang Collection, this contains event documentation of the Manila International Film Festival 1982.</p>
-      <div id="miff-sample-container"></div>
-    </div>
-
-    <hr class="my-3">
-
-    <!-- 3. U-matic General Collection -->
-    <div class="mb-2">
-      <div class="d-flex align-items-center justify-content-between mb-1">
-        <h6 class="fw-bold mb-0">
-          <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="text-decoration-none">
-            U-matic General Collection
-          </a>
-        </h6>
-        <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="badge rounded-pill bg-light text-primary border text-decoration-none small">
-          #General
-        </a>
-      </div>
-      <p class="small text-muted mb-2">This contains general videos used as teaching materials of the UP Film Center.</p>
-      <div id="general-sample-container"></div>
-    </div>
-
-  </div>
-</div>
-{% endcomment %}
-
-<!-- COLLECTION CAROUSEL CARD WITH #KEYWORD PILLS -->
-<div class="card mb-3 shadow-sm">
-  <div class="card-body">
-    <div class="d-flex align-items-center justify-content-between mb-2">
-      <h5 class="card-title mb-0">Explore Collections</h5>
-      <div class="btn-group btn-group-sm" role="group" aria-label="Carousel controls">
-        <button type="button" class="btn btn-outline-secondary py-0 px-2" data-bs-target="#collectionExploreCarousel" data-bs-slide="prev" title="Previous collection">
-          &lsaquo;
-        </button>
-        <button type="button" class="btn btn-outline-secondary py-0 px-2" data-bs-target="#collectionExploreCarousel" data-bs-slide="next" title="Next collection">
-          &rsaquo;
-        </button>
-      </div>
-    </div>
-    <p class="text-muted small mb-3">Browse highlighted sub-collections from the database.</p>
-
-    <!-- Carousel Container -->
-    <div id="collectionExploreCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
-
-      <!-- #Keyword Pill Navigation -->
-      <div class="d-flex gap-2 justify-content-start mb-3">
-        <button type="button" data-bs-target="#collectionExploreCarousel" data-bs-slide-to="0" class="btn btn-sm btn-outline-primary active rounded-pill px-3 py-1 fw-semibold" aria-current="true" aria-label="Slide 1">
-          #Core
-        </button>
-        <button type="button" data-bs-target="#collectionExploreCarousel" data-bs-slide-to="1" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-semibold" aria-label="Slide 2">
-          #MIFF
-        </button>
-        <button type="button" data-bs-target="#collectionExploreCarousel" data-bs-slide-to="2" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-semibold" aria-label="Slide 3">
-          #General
-        </button>
-      </div>
-
-      <!-- Slides -->
-      <div class="carousel-inner">
-
-        <!-- Slide 1: Core -->
-        <div class="carousel-item active">
+        <!-- 1. U-matic Core Collection -->
+        <div class="mb-4">
           <div class="d-flex align-items-center justify-content-between mb-1">
             <h6 class="fw-bold mb-0">
               <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="text-decoration-none">
                 U-matic Core Collection
               </a>
             </h6>
-            <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle text-decoration-none">
-              View All &rarr;
+            <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="badge rounded-pill bg-light text-primary border text-decoration-none small">
+              #Core
             </a>
           </div>
-          <p class="small text-muted mb-2">Institutional event documentation and workshop outputs.</p>
-          <div id="core-sample-container"></div>
+          <p class="small text-muted mb-2">The collection contains institutional event documentation and workshop outputs.</p>
+          <div id="core-sample-container-old"></div>
         </div>
 
-        <!-- Slide 2: MIFF -->
-        <div class="carousel-item">
+        <hr class="my-3">
+
+        <!-- 2. U-matic MIFF Collection -->
+        <div class="mb-4">
           <div class="d-flex align-items-center justify-content-between mb-1">
             <h6 class="fw-bold mb-0">
               <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="text-decoration-none">
                 U-matic MIFF Collection
               </a>
             </h6>
-            <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle text-decoration-none">
-              View All &rarr;
+            <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="badge rounded-pill bg-light text-primary border text-decoration-none small">
+              #MIFF
             </a>
           </div>
-          <p class="small text-muted mb-2">Documentation of the Manila International Film Festival 1982.</p>
-          <div id="miff-sample-container"></div>
+          <p class="small text-muted mb-2">Part of the Malacañang Collection, this contains event documentation of the Manila International Film Festival 1982.</p>
+          <div id="miff-sample-container-old"></div>
         </div>
 
-        <!-- Slide 3: General -->
-        <div class="carousel-item">
+        <hr class="my-3">
+
+        <!-- 3. U-matic General Collection -->
+        <div class="mb-2">
           <div class="d-flex align-items-center justify-content-between mb-1">
             <h6 class="fw-bold mb-0">
               <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="text-decoration-none">
                 U-matic General Collection
               </a>
             </h6>
-            <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle text-decoration-none">
-              View All &rarr;
+            <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="badge rounded-pill bg-light text-primary border text-decoration-none small">
+              #General
             </a>
           </div>
-          <p class="small text-muted mb-2">Teaching materials and reference recordings from UP Film Center.</p>
-          <div id="general-sample-container"></div>
+          <p class="small text-muted mb-2">This contains general videos used as teaching materials of the UP Film Center.</p>
+          <div id="general-sample-container-old"></div>
         </div>
 
       </div>
     </div>
+
+    <!-- PREVIOUS SIDEBAR CAROUSEL CARD -->
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <h5 class="card-title mb-0">Explore Collections</h5>
+          <div class="btn-group btn-group-sm" role="group">
+            <button type="button" class="btn btn-outline-secondary py-0 px-2" data-bs-target="#collectionExploreCarouselOld" data-bs-slide="prev">&lsaquo;</button>
+            <button type="button" class="btn btn-outline-secondary py-0 px-2" data-bs-target="#collectionExploreCarouselOld" data-bs-slide="next">&rsaquo;</button>
+          </div>
+        </div>
+        <div id="collectionExploreCarouselOld" class="carousel slide" data-bs-ride="carousel">
+          <div class="d-flex gap-2 justify-content-start mb-3">
+            <button type="button" data-bs-target="#collectionExploreCarouselOld" data-bs-slide-to="0" class="btn btn-sm btn-outline-primary active rounded-pill px-3 py-1">#Core</button>
+            <button type="button" data-bs-target="#collectionExploreCarouselOld" data-bs-slide-to="1" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1">#MIFF</button>
+            <button type="button" data-bs-target="#collectionExploreCarouselOld" data-bs-slide-to="2" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1">#General</button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><div id="core-sample-container-old2"></div></div>
+            <div class="carousel-item"><div id="miff-sample-container-old2"></div></div>
+            <div class="carousel-item"><div id="general-sample-container-old2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- closes col-md-4 -->
+</div>
+====================================================================
+END PREVIOUS TWO-COLUMN LAYOUT
+====================================================================
+{% endcomment %}
+
+<!-- NEW MAIN EXPLORE COLLECTIONS HERO CAROUSEL -->
+<div class="row justify-content-center">
+  <div class="col-12 col-xl-11">
+
+    <div class="card mb-4 shadow-sm border-0">
+      <div class="card-body p-4">
+
+        <!-- Top Header & Pill Navigation -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+          <div>
+            <h4 class="card-title fw-bold mb-1">Explore Collections</h4>
+            <p class="text-muted small mb-0">Browse digitized media from each UPFI U-Matic sub-collection.</p>
+          </div>
+
+          <!-- #Keyword Navigation Pills -->
+          <div class="d-flex gap-2">
+            <button type="button" data-bs-target="#collectionExploreCarousel" data-bs-slide-to="0" class="btn btn-outline-primary active rounded-pill px-3 py-1 fw-semibold small" aria-current="true" aria-label="Slide 1">
+              #Core
+            </button>
+            <button type="button" data-bs-target="#collectionExploreCarousel" data-bs-slide-to="1" class="btn btn-outline-primary rounded-pill px-3 py-1 fw-semibold small" aria-label="Slide 2">
+              #MIFF
+            </button>
+            <button type="button" data-bs-target="#collectionExploreCarousel" data-bs-slide-to="2" class="btn btn-outline-primary rounded-pill px-3 py-1 fw-semibold small" aria-label="Slide 3">
+              #General
+            </button>
+          </div>
+        </div>
+
+        <!-- Carousel Inner Track -->
+        <div id="collectionExploreCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="7000">
+          <div class="carousel-inner">
+
+            <!-- Slide 1: Core -->
+            <div class="carousel-item active">
+              <div class="row align-items-center g-4">
+                <div class="col-md-7">
+                  <div id="core-sample-container"></div>
+                </div>
+                <div class="col-md-5">
+                  <div class="badge rounded-pill bg-light text-primary border mb-2">Sub-Collection</div>
+                  <h3 class="fw-bold mb-2">
+                    <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="text-dark text-decoration-none">
+                      U-matic Core Collection
+                    </a>
+                  </h3>
+                  <p class="text-secondary mb-4">
+                    The collection contains institutional event documentation and workshop outputs from the UP Film Center archival collection.
+                  </p>
+                  <a href="{{ '/browse.html#U-matic%20Core%20Collection' | relative_url }}" class="btn btn-primary px-4">
+                    Browse Core Collection &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: MIFF -->
+            <div class="carousel-item">
+              <div class="row align-items-center g-4">
+                <div class="col-md-7">
+                  <div id="miff-sample-container"></div>
+                </div>
+                <div class="col-md-5">
+                  <div class="badge rounded-pill bg-light text-primary border mb-2">Sub-Collection</div>
+                  <h3 class="fw-bold mb-2">
+                    <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="text-dark text-decoration-none">
+                      U-matic MIFF Collection
+                    </a>
+                  </h3>
+                  <p class="text-secondary mb-4">
+                    Part of the Malacañang Collection, this contains event documentation and coverage of the 1982 Manila International Film Festival.
+                  </p>
+                  <a href="{{ '/browse.html#U-matic%20MIFF%20Collection' | relative_url }}" class="btn btn-primary px-4">
+                    Browse MIFF Collection &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: General -->
+            <div class="carousel-item">
+              <div class="row align-items-center g-4">
+                <div class="col-md-7">
+                  <div id="general-sample-container"></div>
+                </div>
+                <div class="col-md-5">
+                  <div class="badge rounded-pill bg-light text-primary border mb-2">Sub-Collection</div>
+                  <h3 class="fw-bold mb-2">
+                    <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="text-dark text-decoration-none">
+                      U-matic General Collection
+                    </a>
+                  </h3>
+                  <p class="text-secondary mb-4">
+                    This contains general videos and reference recordings used as teaching materials of the UP Film Center.
+                  </p>
+                  <a href="{{ '/browse.html#U-matic%20General%20Collection' | relative_url }}" class="btn btn-primary px-4">
+                    Browse General Collection &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Left / Right Carousel Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#collectionExploreCarousel" data-bs-slide="prev" style="width: 5%;">
+            <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#collectionExploreCarousel" data-bs-slide="next" style="width: 5%;">
+            <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </div>
 
-<!-- Script to populate random sample images & sync pill active states -->
+<!-- Script to pull sample objects and sync pills -->
 <script>
 (function() {
   var items = [
@@ -230,13 +284,13 @@ PREVIOUS STATIC CARD CODE - Preserved for rollback
     var itemUrl = "{{ '/item.html?id=' | relative_url }}" + encodeURIComponent(sample.id);
 
     container.innerHTML = `
-      <div class="border rounded overflow-hidden mb-2" style="height: 170px; background-color: #000;">
+      <div class="border rounded overflow-hidden shadow-sm" style="height: 320px; background-color: #0b0f19;">
         <a href="${itemUrl}" title="${sample.title}" class="d-block w-100 h-100">
-          <img src="${sample.thumb}" alt="${sample.title}" class="w-100 h-100" style="object-fit: cover;" onerror="this.style.display='none'">
+          <img src="${sample.thumb}" alt="${sample.title}" class="w-100 h-100" style="object-fit: contain;" onerror="this.style.display='none'">
         </a>
       </div>
-      <div class="small">
-        <span class="text-muted">Featured:</span> 
+      <div class="small mt-2 text-truncate">
+        <span class="text-muted">Featured item:</span> 
         <a href="${itemUrl}" class="fw-semibold text-dark text-decoration-none">
           ${sample.title}
         </a>
@@ -248,11 +302,11 @@ PREVIOUS STATIC CARD CODE - Preserved for rollback
   renderSample("U-matic MIFF Collection", "miff-sample-container");
   renderSample("U-matic General Collection", "general-sample-container");
 
-  // Keep the #Keyword pill active state synced when carousel cycles
+  // Keep #Keyword pill active state synced when carousel cycles
   var carouselEl = document.getElementById('collectionExploreCarousel');
   if (carouselEl) {
     carouselEl.addEventListener('slide.bs.carousel', function(e) {
-      var pillButtons = carouselEl.querySelectorAll('.gap-2 button');
+      var pillButtons = document.querySelectorAll('button[data-bs-target="#collectionExploreCarousel"]');
       pillButtons.forEach(function(btn, index) {
         if (index === e.to) {
           btn.classList.add('active');
@@ -264,7 +318,3 @@ PREVIOUS STATIC CARD CODE - Preserved for rollback
   }
 })();
 </script>
-
-  </div> <!-- closes col-md-4 -->
-
-</div>
