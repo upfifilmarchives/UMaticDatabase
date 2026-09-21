@@ -7,7 +7,7 @@ credits: true
 # Edit the markdown on in this file to describe your collection
 # Look in _includes/feature for options to easily add features to the page
 ---
-<div style="max-width: 480px; margin: 0 auto; font-size: 0.875rem; line-height: 1.5; font-family: sans-serif;">
+<div style="max-width: 560px; margin: 0 auto; font-size: 0.875rem; line-height: 1.5; font-family: sans-serif;">
 
   <img src="https://archive.org/download/upfi-collections-2_202609/UPFI%20Collections-2.jpg" style="width: 100%; height: auto; display: block;" alt="UPFI Collections">
 
