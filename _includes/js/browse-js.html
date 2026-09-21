@@ -102,7 +102,7 @@ function filterItems(arr,q) {
     }
     // add number 
     if (filteredItems.length === 0) { 
-        document.querySelector("#numberOf").innerHTML = "no results available";
+        document.querySelector("#numberOf").innerHTML = "There are no results matching your search. Double-check your spelling and ensure all words are entered correctly.";
     } else {  
         document.querySelector("#numberOf").innerHTML = filteredItems.length + " of " + items.length + " items";
     }
