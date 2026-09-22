@@ -9,7 +9,7 @@ credits: true
 ---
 <div style="max-width: 560px; margin: 0 auto; font-size: 0.875rem; line-height: 1.5; font-family: sans-serif;">
 
-  ![](/objects/UPFI%20Collections-2.jpg)
+<img src="/objects/UPFI%20Collections-2.jpg" width="100%">
 
   <h2 style="font-size: 1.25rem; margin-top: 1.25rem; margin-bottom: 0.5rem;">About the Database</h2>
   <p style="margin-bottom: 0.75rem;">The UPFI U-Matic Database is an online catalog of digitized records from the U-Matic collection preserved in the University of the Philippines Film Institute Film Archives and Library. This platform provides researchers, educators, and the public with access to detailed metadata and catalog records for rare audiovisual materials documenting institutional memory, Philippine cinema, and media history.</p>
