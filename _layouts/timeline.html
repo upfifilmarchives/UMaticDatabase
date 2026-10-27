@@ -22,7 +22,7 @@ custom-foot: js/timeline-js.html
 {%- capture numericYearsCapture -%}
   {%- for y in uniqueYears -%}
     {%- assign yLower = y | downcase | strip -%}
-    {%- unless yLower == "undated" -%}
+    {%- unless yLower == "undated" or yLower == "various dates" -%}
       {{ y }};
     {%- endunless -%}
   {%- endfor -%}
