@@ -60,17 +60,16 @@ organization-logo-nav: https://archive.org/download/upfi-highres-logo/UPFI_HIGHR
 #
 # ignore stuff
 exclude:
-  - docs/
+  - vendor/
+  - vendor/bundle/
+  - Gemfile
+  - Gemfile.lock
   - Rakefile
   - README.md
   - LICENSE
   - CITATION.cff
   - CODE_OF_CONDUCT.md
   - CONTRIBUTING.md
-  - vendor/
-  - .bundle/
-  - Gemfile
-  - Gemfile.lock
 # compress CSS output
 sass:
   style: compressed
