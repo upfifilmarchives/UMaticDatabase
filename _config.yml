@@ -60,6 +60,7 @@ organization-logo-nav: https://archive.org/download/upfi-highres-logo/UPFI_HIGHR
 #
 # ignore stuff
 exclude:
+  - docs/
   - vendor/
   - vendor/bundle/
   - Gemfile
