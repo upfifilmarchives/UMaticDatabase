@@ -18,16 +18,18 @@ custom-foot: js/timeline-js.html
 
 {%- assign uniqueYears = clean-years | replace: ";;",";" | split: ";" | compact | uniq | sort -%}
 
-{%- comment -%} Safely extract numeric years without where_exp {%- endcomment -%}
-{%- capture numericYearsCapture -%}
-  {%- for y in uniqueYears -%}
-    {%- assign yLower = y | downcase | strip -%}
-    {%- unless yLower == "undated" or yLower == "Various dates" -%}
-      {{ y }};
-    {%- endunless -%}
-  {%- endfor -%}
-{%- endcapture -%}
-{%- assign numericYears = numericYearsCapture | split: ";" | compact -%}
+{%- comment -%} Safely extract numeric years using append and contains {%- endcomment -%}
+{%- assign numeric_years_string = "" -%}
+{%- for y in uniqueYears -%}
+  {%- assign yLower = y | downcase | strip -%}
+  {%- unless yLower contains "undated" or yLower contains "various" -%}
+    {%- assign stripped_y = y | strip -%}
+    {%- if stripped_y != "" -%}
+      {%- assign numeric_years_string = numeric_years_string | append: stripped_y | append: ";" -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign numericYears = numeric_years_string | split: ";" | compact -%}
 
 <!-- TIMELINE HEADER: Sort Button Aligned Right -->
 <div class="d-flex justify-content-end mb-3">
